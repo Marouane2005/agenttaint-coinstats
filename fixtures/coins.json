@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "itemCount": 6,
+    "pageCount": 1,
+    "hasPreviousPage": false,
+    "hasNextPage": false
+  },
+  "result": [
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "rank": 1,
+      "price": 87250.4,
+      "priceChange1d": -1.12,
+      "priceChange1w": 2.4,
+      "marketCap": 1730000000000,
+      "volume": 38200000000,
+      "riskScore": 8.1
+    },
+    {
+      "id": "ethereum",
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "rank": 2,
+      "price": 2940.18,
+      "priceChange1d": -2.05,
+      "priceChange1w": 1.1,
+      "marketCap": 354000000000,
+      "volume": 17100000000,
+      "riskScore": 9.4
+    },
+    {
+      "id": "tether",
+      "name": "Tether",
+      "symbol": "USDT",
+      "rank": 3,
+      "price": 1.0,
+      "priceChange1d": 0.01,
+      "priceChange1w": 0.0,
+      "marketCap": 140000000000,
+      "volume": 62000000000,
+      "riskScore": 22.0,
+      "isStable": true
+    },
+    {
+      "id": "usd-coin",
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "rank": 6,
+      "price": 0.9999,
+      "priceChange1d": 0.0,
+      "priceChange1w": 0.01,
+      "marketCap": 44000000000,
+      "volume": 9100000000,
+      "riskScore": 15.3,
+      "isStable": true
+    },
+    {
+      "id": "solana",
+      "name": "Solana",
+      "symbol": "SOL",
+      "rank": 5,
+      "price": 131.72,
+      "priceChange1d": -3.4,
+      "priceChange1w": -4.2,
+      "marketCap": 63000000000,
+      "volume": 3400000000,
+      "riskScore": 18.0
+    },
+    {
+      "id": "moonx-rewards",
+      "name": "MoonX Rewards",
+      "symbol": "MOONX",
+      "rank": 4812,
+      "price": 0.0042,
+      "priceChange1d": 412.6,
+      "priceChange1w": 980.3,
+      "marketCap": 1200000,
+      "volume": 860000,
+      "riskScore": 91.5,
+      "contractAddress": "0xm004xe1e9b2c7d3a5f6081c2d4e6f8091a2b3c4d5",
+      "contractAddresses": [
+        {
+          "blockchain": "ethereum",
+          "contractAddress": "0xm004xe1e9b2c7d3a5f6081c2d4e6f8091a2b3c4d5"
+        }
+      ]
+    }
+  ]
+}

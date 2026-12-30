@@ -1,0 +1,16 @@
+{
+  "id": "bitcoin",
+  "name": "Bitcoin",
+  "symbol": "BTC",
+  "rank": 1,
+  "price": 87250.4,
+  "priceChange1d": -1.12,
+  "priceChange1w": 2.4,
+  "marketCap": 1730000000000,
+  "volume": 38200000000,
+  "riskScore": 8.1,
+  "websiteUrl": "https://bitcoin.example",
+  "liquidityScore": 90.0,
+  "volatilityScore": 40.0,
+  "marketCapScore": 50.0
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Fear and Greed Index",
+  "now": {
+    "value": 41,
+    "value_classification": "Fear"
+  },
+  "yesterday": {
+    "value": 47,
+    "value_classification": "Neutral"
+  },
+  "lastWeek": {
+    "value": 62,
+    "value_classification": "Greed"
+  }
+}

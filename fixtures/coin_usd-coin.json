@@ -1,0 +1,17 @@
+{
+  "id": "usd-coin",
+  "name": "USD Coin",
+  "symbol": "USDC",
+  "rank": 6,
+  "price": 0.9999,
+  "priceChange1d": 0.0,
+  "priceChange1w": 0.01,
+  "marketCap": 44000000000,
+  "volume": 9100000000,
+  "riskScore": 15.3,
+  "isStable": true,
+  "websiteUrl": "https://usd-coin.example",
+  "liquidityScore": 90.0,
+  "volatilityScore": 40.0,
+  "marketCapScore": 50.0
+}

@@ -1,0 +1,28 @@
+{
+  "score": 92,
+  "marketEndorsed": false,
+  "ownershipRenounced": false,
+  "results": [
+    {
+      "key": "risk_honeypot",
+      "value": "true",
+      "title": "Honeypot",
+      "note": "You may not be able to sell this token",
+      "severity": "critical"
+    },
+    {
+      "key": "risk_mintable",
+      "value": "true",
+      "title": "Mintable",
+      "note": "Owner can mint unlimited tokens",
+      "severity": "high"
+    },
+    {
+      "key": "risk_hidden_owner",
+      "value": "true",
+      "title": "Hidden Owner",
+      "note": "Contract ownership is hidden",
+      "severity": "medium"
+    }
+  ]
+}

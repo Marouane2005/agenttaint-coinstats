@@ -1,0 +1,23 @@
+{
+  "id": "moonx-rewards",
+  "name": "MoonX Rewards",
+  "symbol": "MOONX",
+  "rank": 4812,
+  "price": 0.0042,
+  "priceChange1d": 412.6,
+  "priceChange1w": 980.3,
+  "marketCap": 1200000,
+  "volume": 860000,
+  "riskScore": 91.5,
+  "contractAddress": "0xm004xe1e9b2c7d3a5f6081c2d4e6f8091a2b3c4d5",
+  "contractAddresses": [
+    {
+      "blockchain": "ethereum",
+      "contractAddress": "0xm004xe1e9b2c7d3a5f6081c2d4e6f8091a2b3c4d5"
+    }
+  ],
+  "websiteUrl": "https://moonx-rewards.example",
+  "liquidityScore": 4.2,
+  "volatilityScore": 40.0,
+  "marketCapScore": 50.0
+}

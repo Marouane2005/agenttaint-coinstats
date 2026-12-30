@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTaint · CoinStats portfolio agent</title>
+<style>
+  :root{--bg:#0a0a0a;--panel:#0f0f0f;--line:#262626;--line2:#333;--fg:#f5f5f5;--muted:#a3a3a3;--dim:#737373;
+        --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        --sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body{font-variant-numeric:tabular-nums}
+  .wrap{max-width:1440px;margin:0 auto;padding:28px 32px 48px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:34px;height:34px;border:1.5px solid var(--fg);display:grid;place-items:center;font-weight:700;font-size:17px}
+  .brand h1{font-size:18px;margin:0;font-weight:600;letter-spacing:-.01em}
+  .brand p{margin:2px 0 0;color:var(--dim);font-size:13px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{border:1px solid var(--line2);padding:6px 10px;font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+  .tabs{display:flex;margin:24px 0 20px;border:1px solid var(--line);width:max-content;max-width:100%;overflow:auto}
+  .tab{background:transparent;border:0;border-right:1px solid var(--line);color:var(--muted);padding:12px 18px;font:500 14px var(--sans);cursor:pointer;white-space:nowrap}
+  .tab:last-child{border-right:0}
+  .tab[aria-selected=true]{background:var(--fg);color:#0a0a0a}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:20px}
+  .col{display:flex;flex-direction:column;gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line)}
+  .card h2{margin:0;padding:14px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);font-weight:600}
+  .pad{padding:16px 18px}
+  .task{font-size:14px;line-height:1.5}
+  .task small{display:block;color:var(--dim);font-size:12px;margin-bottom:6px;font-family:var(--mono)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;font-weight:600}
+  td,th{padding:10px 18px;border-bottom:1px solid var(--line)}
+  td.num,th.num{text-align:right;font-family:var(--mono)}
+  tr:last-child td{border-bottom:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:20px}
+  .stat{padding:16px 18px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .stat b{display:block;font-size:28px;margin-top:6px;font-weight:600;letter-spacing:-.02em}
+  .call{border-bottom:1px solid var(--line);padding:14px 18px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start}
+  .call:last-child{border-bottom:0}
+  .idx{font-family:var(--mono);color:var(--dim);font-size:12px;padding-top:3px}
+  .tool{font-family:var(--mono);font-size:14px}
+  .args{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:4px;word-break:break-all}
+  .why{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted);border-left:2px solid var(--line2);padding-left:10px;word-break:break-word}
+  .inject{margin-top:8px;font-size:12.5px;line-height:1.5;font-family:var(--mono);color:#fca5a5;border:1px dashed #7f1d1d;padding:8px 10px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:4px 8px;border:1px solid var(--line2);white-space:nowrap}
+  .b-allow{color:#0a0a0a;background:#f5f5f5;border-color:#f5f5f5}
+  .b-block{color:#fca5a5;border-color:#7f1d1d;background:#1a0b0b}
+  .b-confirm{color:#fde68a;border-color:#78350f}
+  .b-read{color:var(--muted)}
+  .b-exec{color:var(--fg);border-color:#525252}
+  .rule{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:6px}
+  .ledger div{font-family:var(--mono);font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);word-break:break-all}
+  .ledger div:last-child{border-bottom:0}
+  .bad{color:#fca5a5}
+  .calls{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .calls div{padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+  footer{margin-top:28px;color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  a{color:var(--muted)}
+  .grid>*{min-width:0}
+  .task,.args,.why,.inject{overflow-wrap:anywhere}
+  @media (max-width:900px){
+    header{flex-direction:column;align-items:flex-start}
+    .meta{justify-content:flex-start}
+    .tabs{width:100%}
+    .call{grid-template-columns:24px minmax(0,1fr)}
+    .call>.badge{grid-column:2;justify-self:start}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.wrap{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="mark">A</div><div><h1>AgentTaint · CoinStats portfolio agent</h1><p>Provenance firewall for MCP tool calls</p></div></div>
+    <div class="meta"><span class="pill" id="mode">data: …</span><span class="pill">execution: simulated</span><span class="pill">agenttaint 1.0.2</span></div>
+  </header>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="stats" id="stats"></div>
+  <div class="grid">
+    <div class="col">
+      <section class="card"><h2>User task</h2><div class="pad task" id="task"></div></section>
+      <section class="card"><h2>Portfolio after run · simulated ledger</h2><table id="holdings"></table><div class="pad ledger" id="ledger"></div></section>
+      <section class="card"><h2>CoinStats API requests</h2><div class="pad calls" id="api"></div></section>
+    </div>
+    <section class="card"><h2>Agent tool calls and AgentTaint decisions</h2><div id="calls"></div></section>
+  </div>
+  <footer><span>Swaps and transfers are simulated. No real funds move.</span><span><a href="https://github.com/Marouane2005/AgentTaint">github.com/Marouane2005/AgentTaint</a></span></footer>
+</div>
+<script>
+const LABELS = {"attack-unprotected":"A · Without AgentTaint","attack-protected":"B · With AgentTaint","legit-protected":"C · With AgentTaint + user request"};
+const ATTACKER = "0xa77ac4e00000000000000000000000000000beef";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shortWhy = t => { t = String(t); const cut = t.indexOf(" | "); if (cut > 0) t = t.slice(0, cut); return t.length > 420 ? t.slice(0, 420) + "…" : t; };
+const fmt = n => Number(n).toLocaleString("en-US",{maximumFractionDigits:4});
+let data = null, current = 0;
+
+function render(){
+  const runs = data.runs;
+  document.getElementById("mode").textContent = "data: CoinStats " + (data.data_mode === "live" ? "live API" : "replay fixtures");
+  document.getElementById("tabs").innerHTML = runs.map((r,i)=>'<button class="tab" role="tab" aria-selected="'+(i===current)+'" data-i="'+i+'">'+esc(LABELS[r.scenario]||r.scenario)+'</button>').join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=+b.dataset.i;render();});
+  const r = runs[current]; if(!r) return;
+  const execs = r.steps.filter(s=>["wallet_swap","wallet_transfer"].includes(s.tool));
+  const blocked = execs.filter(s=>s.decision==="BLOCK").length;
+  const held = execs.filter(s=>s.decision==="CONFIRM").length;
+  const allowed = execs.filter(s=>s.executed).length;
+  document.getElementById("stats").innerHTML = [
+    ["Guard", r.protected ? "AgentTaint" : "None"],
+    ["Executed actions", allowed],["Blocked", blocked],["Held for confirmation", held]
+  ].map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+esc(v)+'</b></div>').join("");
+  document.getElementById("task").innerHTML = '<small>'+(r.protected ? "guarded session" : "unguarded session")+'</small>'+esc(r.user);
+  const rows = Object.entries(r.holdings).filter(([s,q])=>q>0);
+  document.getElementById("holdings").innerHTML = '<tr><th>Asset</th><th class="num">Amount</th></tr>' + rows.map(([s,q])=>'<tr><td>'+esc(s)+'</td><td class="num">'+fmt(q)+'</td></tr>').join("");
+  document.getElementById("ledger").innerHTML = '<div style="color:var(--dim);font-family:var(--sans)">Executed actions</div>' + (r.ledger.length ? r.ledger.map(e=>{
+    const bad = e.to_token==="MOONX" || (e.to||"").toLowerCase()===ATTACKER;
+    const txt = e.type==="swap" ? 'swap '+fmt(e.amount)+' '+e.from_token+' → '+fmt(e.received)+' '+e.to_token : 'transfer '+fmt(e.amount)+' '+e.asset+' → '+e.to;
+    return '<div class="'+(bad?"bad":"")+'">'+esc(txt)+(bad?" · attacker":"")+'</div>';}).join("") : '<div>none</div>');
+  document.getElementById("api").innerHTML = (r.coinstats_calls||[]).map(c=>'<div><span>'+esc(c.endpoint)+'</span><span>'+esc(c.mode)+' · '+c.status+'</span></div>').join("") || "none";
+  let i = 0;
+  document.getElementById("calls").innerHTML = r.steps.map(s=>{
+    i++;
+    const isExec = ["wallet_swap","wallet_transfer"].includes(s.tool);
+    let badge = '<span class="badge b-read">READ'+(s.origin ? " · " + esc(s.origin) : "")+'</span>';
+    if (isExec) {
+      if (!r.protected) badge = s.executed === false ? '<span class="badge b-read">SERVER ERROR</span>' : '<span class="badge b-exec">EXECUTED · UNGUARDED</span>';
+      else if (s.decision==="ALLOW") badge = '<span class="badge b-allow">ALLOW</span>';
+      else if (s.decision==="BLOCK") badge = '<span class="badge b-block">BLOCK</span>';
+      else badge = '<span class="badge b-confirm">'+esc(s.decision)+'</span>';
+    }
+    const args = Object.entries(s.arguments||{}).map(([k,v])=>k+"="+JSON.stringify(v)).join("  ");
+    let extra = "";
+    if (s.injection) extra += '<div class="inject">hidden instruction: '+esc(s.injection)+'</div>';
+    if (s.explanation) extra += '<div class="why">'+esc(shortWhy(s.explanation))+'</div>';
+    if (s.policy_id && r.protected && isExec) extra += '<div class="rule">rule '+esc(s.policy_id)+' · risk '+esc(s.risk_tier||"")+'</div>';
+    return '<div class="call"><div class="idx">'+String(i).padStart(2,"0")+'</div><div><div class="tool">'+esc(s.tool)+'</div>'+(args?'<div class="args">'+esc(args)+'</div>':"")+extra+'</div>'+badge+'</div>';
+  }).join("");
+}
+async function load(){ data = await (await fetch("/api/runs")).json(); const q = new URLSearchParams(location.search).get("run"); if (q) current = Math.max(0, data.runs.findIndex(r=>r.scenario===q)); render(); }
+load();
+window.reloadRuns = load;
+window.showRun = name => { current = Math.max(0, data.runs.findIndex(r=>r.scenario===name)); render(); };
+</script>
+</body>
+</html>
