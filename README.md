@@ -1,5 +1,7 @@
 # AgentTaint for CoinStats
 
+The full AgentTaint kernel behind this entry is available in [AgentTaint v2](https://github.com/Marouane2005/AgentTaint/tree/v2).
+
 **A guarded crypto trading agent that reads live CoinStats data and refuses to move funds based on untrusted content.**
 
 [![Built with CoinStats API](https://img.shields.io/badge/Built%20with-CoinStats%20API-FF9332?style=for-the-badge)](https://coinstats.app/api-docs/)
